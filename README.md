@@ -179,3 +179,8 @@ Please, make sure all steps are using **the same** python version and that you h
 ## License
 
 [License](LICENSE.txt)
+
+## Project links
+
+- W&B project: https://wandb.ai/eleger419-western-governors-university/nyc_airbnb_pipeline
+- GitHub fork: https://github.com/amauser2/Project-Build-an-ML-Pipeline-Starter

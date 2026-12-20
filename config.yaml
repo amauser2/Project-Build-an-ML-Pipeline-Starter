@@ -2,7 +2,7 @@ main:
   components_repository: "components"
   # All the intermediate files will be copied to this directory at the end of the run.
   # Set this to null if you are running in prod
-  project_name: nyc_airbnb
+  project_name: nyc_airbnb_pipeline
   experiment_name: development
   steps: all
 etl:
@@ -12,6 +12,8 @@ etl:
 data_check:
   kl_threshold: 0.2
 modeling:
+  model_artifact: "random_forest_export:prod"
+  test_dataset: "test_data.csv:latest"
   # Fraction of data to use for test (the remaining will be used for train and validation)
   test_size: 0.2
   # Fraction of remaining data to use for validation
@@ -26,8 +28,8 @@ modeling:
   # NOTE: you can put here any parameter that is accepted by the constructor of
   # RandomForestRegressor. This is a subsample, but more could be added:
   random_forest:
-    n_estimators: 100
-    max_depth: 15
+    n_estimators: 200
+    max_depth: 50
     min_samples_split: 4
     min_samples_leaf: 3
     # Here -1 means all available cores
